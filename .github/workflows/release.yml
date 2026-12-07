@@ -1,4 +1,4 @@
-name: Release Énigmes
+name: Release Puzzle
 
 on:
   workflow_dispatch:
