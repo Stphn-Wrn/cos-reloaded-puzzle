@@ -1,0 +1,508 @@
+.cos-reloaded-puzzle.crp-tower-door .window-content {
+  padding: 0;
+  background: #0b0b14;
+  color: #e8e1d4;
+}
+
+.crp-wrapper {
+  display: flex;
+  height: 100%;
+}
+
+.crp-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* MJ : porte à gauche, panneau à droite. */
+.crp-wrapper.is-gm .crp-main {
+  flex: 0 0 470px;
+}
+
+.crp-wrapper.is-gm .crp-gm {
+  flex: 1 1 auto;
+  min-width: 280px;
+  overflow-y: auto;
+  border-top: none;
+  border-left: 1px solid #3a3040;
+}
+
+.crp-wrapper.is-gm .crp-gm header {
+  flex-wrap: wrap;
+}
+
+.crp-wrapper.is-gm .crp-gm header button {
+  flex: 1 1 100%;
+}
+
+.crp-wrapper.is-gm .crp-gm-grid {
+  grid-template-columns: 1fr;
+}
+
+.crp-wrapper.is-gm .crp-gm footer {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* ---------- La porte ---------- */
+
+.crp-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.crp-door {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.crp-door-body,
+.crp-seal {
+  cursor: pointer;
+}
+
+.crp-lintel {
+  font-family: "Modesto Condensed", "Signika", serif;
+  font-size: 30px;
+  letter-spacing: 10px;
+  fill: #2b2119;
+  stroke: #a8957e;
+  stroke-width: 0.6px;
+  paint-order: stroke;
+  pointer-events: none;
+}
+
+.crp-seal-rim {
+  fill: none;
+  stroke: #5a2219;
+  stroke-width: 4;
+  opacity: 0.6;
+}
+
+.crp-seal-aura {
+  fill: #ffffff;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.crp-seal.is-unlocked .crp-seal-aura {
+  animation: crp-seal-blaze 2.4s ease-out forwards;
+}
+
+/* ---------- Boutons ---------- */
+
+.crp-button {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.crp-button-face {
+  fill: #b85e48;
+  stroke: #6e2a1f;
+  stroke-width: 2;
+  transition: fill 0.3s;
+}
+
+.crp-button:hover .crp-button-face {
+  fill: #c96d55;
+}
+
+.crp-button-halo {
+  fill: var(--crp-color);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.crp-rune {
+  fill: none;
+  stroke: #4a1c14;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s;
+  pointer-events: none;
+}
+
+.crp-label {
+  font-size: 22px;
+  font-weight: bold;
+  fill: #f2e6cf;
+  stroke: #000;
+  stroke-width: 3px;
+  paint-order: stroke;
+  pointer-events: none;
+}
+
+.crp-button.is-lit .crp-button-halo {
+  opacity: 0.85;
+}
+
+.crp-button.is-lit .crp-button-face {
+  fill: #3b1b14;
+}
+
+.crp-button.is-lit .crp-rune {
+  stroke: var(--crp-color);
+  filter: drop-shadow(0 0 4px var(--crp-color));
+}
+
+.crp-button.is-just-lit {
+  animation: crp-pulse 0.6s ease-out;
+}
+
+/* Mauvais ordre : les huit lumières vacillent puis s'éteignent. */
+.crp-button.is-flickering .crp-button-halo {
+  animation: crp-flicker-halo 1.8s steps(1, end) forwards;
+}
+
+.crp-button.is-flickering .crp-rune {
+  animation: crp-flicker-rune 1.8s steps(1, end) forwards;
+}
+
+.crp-button.is-flickering .crp-button-face {
+  animation: crp-flicker-face 1.8s steps(1, end) forwards;
+}
+
+.crp-buttons.is-emerging .crp-button {
+  animation: crp-emerge 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  animation-delay: var(--crp-delay);
+}
+
+.crp-buttons.is-sinking .crp-button {
+  animation: crp-sink 0.6s ease-in forwards;
+  pointer-events: none;
+}
+
+/* ---------- Effets ---------- */
+
+.crp-caption {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 6%;
+  margin: 0;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 15px;
+  font-style: italic;
+  color: #f3ead8;
+  background: rgba(8, 6, 12, 0.82);
+  border: 1px solid #5a4a3a;
+  border-radius: 4px;
+  animation: crp-caption 6s ease forwards;
+  pointer-events: none;
+}
+
+.crp-effect-shock .crp-stage {
+  animation: crp-shake 0.4s linear;
+}
+
+.crp-effect-shock .crp-stage::after,
+.crp-effect-lightning .crp-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #bfe3ff;
+  mix-blend-mode: screen;
+  animation: crp-flash 0.5s ease-out forwards;
+}
+
+.crp-effect-lightning .crp-stage::after {
+  animation: crp-flash 1.2s ease-out forwards;
+}
+
+.crp-effect-lightning .crp-stage {
+  animation: crp-shake 0.6s linear;
+}
+
+.crp-bolt {
+  fill: none;
+  stroke: #eaf6ff;
+  stroke-width: 9;
+  stroke-linejoin: bevel;
+  filter: drop-shadow(0 0 12px #7cc4ff) drop-shadow(0 0 24px #3f8cff);
+  animation: crp-bolt 1s ease-out forwards;
+  pointer-events: none;
+}
+
+.crp-effect-failed .crp-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 48% 38%, transparent 20%, rgba(0, 0, 0, 0.6) 80%);
+  animation: crp-dim 2.2s ease forwards;
+}
+
+.crp-effect-forced .crp-stage {
+  animation: crp-shake 0.8s linear;
+}
+
+/* ---------- Barre et panneau MJ ---------- */
+
+.crp-status {
+  margin: 0;
+  padding: 8px 12px 0;
+  font-style: italic;
+  text-align: center;
+  color: #c9bfae;
+}
+
+.crp-toolbar {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px 12px;
+}
+
+.crp-toolbar button,
+.crp-gm button {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.crp-gm {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+  background: #15121c;
+}
+
+.crp-gm header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.crp-gm h3 {
+  flex: 1;
+  margin: 0;
+  border: none;
+  font-size: 22px;
+  color: #c9bfae;
+}
+
+.crp-gm header button {
+  flex: 0 0 auto;
+}
+
+.crp-broadcast.is-live {
+  background: #7a1f1f;
+  color: #fff;
+  border-color: #c23b3b;
+}
+
+.crp-gm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  align-items: center;
+}
+
+.crp-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.crp-force {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.crp-force span {
+  flex: 1.4;
+}
+
+.crp-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.crp-facts dt {
+  color: #9a8f80;
+}
+
+.crp-facts dd {
+  margin: 0;
+}
+
+.crp-solutions ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 6px 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: crp-step;
+}
+
+.crp-solutions li {
+  counter-increment: crp-step;
+  padding: 1px 7px;
+  font-size: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--crp-color);
+  color: var(--crp-color);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.crp-solutions li::before {
+  content: counter(crp-step) ". ";
+  opacity: 0.7;
+}
+
+.crp-gm footer {
+  display: flex;
+  margin-top: 8px;
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes crp-emerge {
+  from {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes crp-sink {
+  to {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+}
+
+@keyframes crp-pulse {
+  40% {
+    transform: scale(1.18);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes crp-flicker-halo {
+  0%, 20%, 45%, 60% {
+    opacity: 0.85;
+  }
+  10%, 30%, 52%, 70% {
+    opacity: 0.15;
+  }
+  80%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes crp-flicker-rune {
+  0%, 20%, 45%, 60% {
+    stroke: var(--crp-color);
+  }
+  10%, 30%, 52%, 70% {
+    stroke: #6e2a1f;
+  }
+  80%, 100% {
+    stroke: #4a1c14;
+    filter: none;
+  }
+}
+
+@keyframes crp-flicker-face {
+  0% {
+    fill: #3b1b14;
+  }
+  80%, 100% {
+    fill: #b85e48;
+  }
+}
+
+@keyframes crp-seal-blaze {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes crp-caption {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  8%, 80% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes crp-flash {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes crp-dim {
+  0% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes crp-bolt {
+  0%, 30%, 50% {
+    opacity: 1;
+  }
+  20%, 40% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes crp-shake {
+  0%, 100% {
+    transform: none;
+  }
+  20% {
+    transform: translate(-4px, 2px);
+  }
+  40% {
+    transform: translate(4px, -2px);
+  }
+  60% {
+    transform: translate(-3px, -1px);
+  }
+  80% {
+    transform: translate(3px, 1px);
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "COSPUZZLE": {
+    "Title": "Puzzles",
+    "GmPanel": "GM only",
+    "Broadcast": "Show to players",
+    "StopBroadcast": "Stop showing",
+    "Errors": {
+      "NoGM": "No GM is connected: the mechanism does not react."
+    },
+    "Puzzles": {
+      "tower-door": "The Tower Door"
+    },
+    "TowerDoor": {
+      "PlayerView": "Player view / GM view",
+      "Approach": "Approach",
+      "Retreat": "Step back",
+      "Signet": "Signet ring",
+      "SignetTitle": "Platinum signet ring",
+      "ShareSignet": "Show the signet ring",
+      "Identify": "Runes identified ({test})",
+      "Force": "Break it down ({test})",
+      "ForceSuccess": "Success",
+      "ForceFailure": "Failure",
+      "Progress": "Buttons lit",
+      "Failures": "Failed sequences",
+      "Gargoyles": "Gargoyles",
+      "GargoylesAwake": "awake",
+      "GargoylesAsleep": "still on the roof",
+      "Solutions": "Solutions",
+      "Reset": "Reset",
+      "ResetConfirm": "Restore the door to its original state (locked, gargoyles asleep)?",
+      "Schools": {
+        "illusion": "Illusion",
+        "abjuration": "Abjuration",
+        "necromancy": "Necromancy",
+        "conjuration": "Conjuration",
+        "divination": "Divination",
+        "enchantment": "Enchantment",
+        "transmutation": "Transmutation",
+        "evocation": "Evocation"
+      },
+      "Traditions": {
+        "illusion": "Illusion",
+        "abjuration": "Protection",
+        "necromancy": "Necromancy",
+        "conjuration": "Conjuration",
+        "divination": "Divination",
+        "enchantment": "Enchantment",
+        "transmutation": "Alteration",
+        "evocation": "Destruction"
+      },
+      "Rules": {
+        "dnd5e": {
+          "Identify": "Arcana DC 10",
+          "Force": "Strength DC 25",
+          "Lightning": "a 100 ft × 5 ft line from the door. Dexterity saving throw DC 15: [[/r 8d6]] lightning damage, half on a success."
+        },
+        "sotdl": {
+          "Identify": "Intellect challenge roll",
+          "Force": "Strength challenge roll",
+          "Lightning": "a line 30 yards long and 1 yard wide from the door. Agility challenge roll: [[/r 4d6]] damage, half on a success."
+        }
+      },
+      "Status": {
+        "blank": "A large raised red seal, bare of any marking. No handle, no hinges.",
+        "buttons": "Eight fist-sized buttons have risen from the seal's waxy surface.",
+        "open": "The tower door is open."
+      },
+      "Captions": {
+        "emerge": "As you draw near, eight buttons rise from the wax.",
+        "sink": "The buttons sink back into the seal and vanish.",
+        "shock": "{name} gets a mild but painful electric shock.",
+        "lightning": "A bolt of lightning leaps from the door!",
+        "failed": "The lights flicker for a moment… then go out.",
+        "gargoyles": "The lights flicker and go out. Atop the tower, the stone griffons turn their heads…",
+        "unlocked": "The seal blazes with eight colours. Without a sound, the door swings open.",
+        "forced": "With a crash of iron, the door gives way."
+      },
+      "GmNotes": {
+        "gargoyles": "<p><strong>The gargoyles awaken!</strong> The four griffon statues on the roof are disguised gargoyles: they attack and fight to the death.</p>",
+        "lightning": "<p><strong>Lightning</strong>: {effect}</p><p>Triggering the lightning again never makes the door give way.</p>"
+      }
+    },
+    "Settings": {
+      "Ruleset": {
+        "Name": "Rules",
+        "Hint": "The checks, damage and rune names shown to the GM follow these rules.",
+        "dnd5e": "Dungeons & Dragons 5e",
+        "sotdl": "Shadow of the Demon Lord"
+      },
+      "SotdlIdentify": {
+        "Name": "Shadow of the Demon Lord: identify the runes",
+        "Hint": "Roll to recognise the traditions on the buttons. Empty: Intellect challenge roll."
+      },
+      "SotdlForce": {
+        "Name": "Shadow of the Demon Lord: break the door down",
+        "Hint": "Roll to break the door down. Empty: Strength challenge roll."
+      },
+      "SotdlLightning": {
+        "Name": "Shadow of the Demon Lord: lightning",
+        "Hint": "Reminder sent to the GM when the door holds. [[/r 4d6]] makes a clickable roll. Empty: 30 × 1 yard line, Agility challenge roll, 4d6 damage, half on a success."
+      }
+    }
+  }
+}

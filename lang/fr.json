@@ -1,0 +1,105 @@
+{
+  "COSPUZZLE": {
+    "Title": "Énigmes",
+    "GmPanel": "Réservé au MJ",
+    "Broadcast": "Montrer aux joueurs",
+    "StopBroadcast": "Arrêter de montrer",
+    "Errors": {
+      "NoGM": "Aucun MJ n'est connecté : le mécanisme ne réagit pas."
+    },
+    "Puzzles": {
+      "tower-door": "La porte de la tour"
+    },
+    "TowerDoor": {
+      "PlayerView": "Vue joueur / vue MJ",
+      "Approach": "S'approcher",
+      "Retreat": "S'éloigner",
+      "Signet": "Chevalière",
+      "SignetTitle": "Chevalière de platine",
+      "ShareSignet": "Montrer la chevalière",
+      "Identify": "Runes identifiées ({test})",
+      "Force": "Enfoncer ({test})",
+      "ForceSuccess": "Réussi",
+      "ForceFailure": "Raté",
+      "Progress": "Boutons allumés",
+      "Failures": "Séquences ratées",
+      "Gargoyles": "Gargouilles",
+      "GargoylesAwake": "éveillées",
+      "GargoylesAsleep": "immobiles sur le toit",
+      "Solutions": "Solutions",
+      "Reset": "Réinitialiser",
+      "ResetConfirm": "Remettre la porte dans son état d'origine (fermée, gargouilles endormies) ?",
+      "Schools": {
+        "illusion": "Illusion",
+        "abjuration": "Abjuration",
+        "necromancy": "Nécromancie",
+        "conjuration": "Invocation",
+        "divination": "Divination",
+        "enchantment": "Enchantement",
+        "transmutation": "Transmutation",
+        "evocation": "Évocation"
+      },
+      "Traditions": {
+        "illusion": "Illusion",
+        "abjuration": "Protection",
+        "necromancy": "Nécromancie",
+        "conjuration": "Invocation",
+        "divination": "Divination",
+        "enchantment": "Enchantement",
+        "transmutation": "Altération",
+        "evocation": "Destruction"
+      },
+      "Rules": {
+        "dnd5e": {
+          "Identify": "Arcanes DD 10",
+          "Force": "Force DD 25",
+          "Lightning": "ligne de 30 m × 1,50 m depuis la porte. Jet de sauvegarde de Dextérité DD 15 : [[/r 8d6]] dégâts de foudre, moitié en cas de réussite."
+        },
+        "sotdl": {
+          "Identify": "test d'Intelligence",
+          "Force": "test de Force",
+          "Lightning": "ligne de 30 m de long et de 1 m de large depuis la porte. Test d'Agilité : [[/r 4d6]] dégâts, moitié en cas de réussite."
+        }
+      },
+      "Status": {
+        "blank": "Un grand sceau rouge en relief, vierge de toute marque. Ni poignée, ni gonds.",
+        "buttons": "Huit boutons de la taille d'un poing ont émergé de la surface cireuse du sceau.",
+        "open": "La porte de la tour est ouverte."
+      },
+      "Captions": {
+        "emerge": "À votre approche, huit boutons émergent de la cire.",
+        "sink": "Les boutons s'enfoncent et disparaissent dans le sceau.",
+        "shock": "{name} reçoit une décharge électrique, légère mais douloureuse.",
+        "lightning": "Un éclair jaillit de la porte !",
+        "failed": "Les lumières vacillent un instant… puis s'éteignent.",
+        "gargoyles": "Les lumières vacillent puis s'éteignent. Au sommet de la tour, les griffons de pierre tournent la tête…",
+        "unlocked": "Le sceau s'embrase de huit couleurs. Sans un bruit, la porte s'ouvre.",
+        "forced": "Dans un fracas de fer, la porte cède."
+      },
+      "GmNotes": {
+        "gargoyles": "<p><strong>Les gargouilles s'animent !</strong> Les quatre statues de griffons du toit sont des gargouilles déguisées : elles attaquent et se battent jusqu'à la mort.</p>",
+        "lightning": "<p><strong>Éclair</strong> : {effect}</p><p>Déclencher l'éclair plusieurs fois ne fait pas céder la porte.</p>"
+      }
+    },
+    "Settings": {
+      "Ruleset": {
+        "Name": "Règles",
+        "Hint": "Les tests, les dégâts et le nom des runes affichés au MJ suivent ces règles.",
+        "dnd5e": "Donjons & Dragons 5e",
+        "sotdl": "L'Ombre du Seigneur Démon"
+      },
+      "SotdlIdentify": {
+        "Name": "L'Ombre du Seigneur Démon : identifier les runes",
+        "Hint": "Test pour reconnaître les traditions sur les boutons. Vide : test d'Intelligence."
+      },
+      "SotdlForce": {
+        "Name": "L'Ombre du Seigneur Démon : enfoncer la porte",
+        "Hint": "Test pour enfoncer la porte. Vide : test de Force."
+      },
+      "SotdlLightning": {
+        "Name": "L'Ombre du Seigneur Démon : éclair",
+        "Hint": "Rappel envoyé au MJ quand la porte résiste. [[/r 4d6]] crée un jet cliquable. Vide : ligne de 30 m × 1 m, test d'Agilité, 4d6 dégâts, moitié en cas de réussite."
+      }
+    }
+  }
+}

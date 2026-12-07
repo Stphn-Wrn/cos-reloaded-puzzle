@@ -1,0 +1,38 @@
+{
+  "id": "cos-reloaded-puzzle",
+  "title": "Énigmes interactives",
+  "description": "Des énigmes jouées ensemble : le MJ les montre, les joueurs manipulent eux-mêmes le mécanisme et tout le monde voit le résultat en même temps. Première énigme : la porte de la tour de Khazan.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "Courbette"
+    }
+  ],
+  "url": "https://github.com/Stphn-Wrn/cos-reloaded-puzzle",
+  "manifest": "https://raw.githubusercontent.com/Stphn-Wrn/cos-reloaded-puzzle/main/module.json",
+  "download": "https://github.com/Stphn-Wrn/cos-reloaded-puzzle/releases/download/v0.1.0/cos-reloaded-puzzle.zip",
+  "license": "MIT",
+  "socket": true,
+  "esmodules": [
+    "src/main.js"
+  ],
+  "styles": [
+    "styles/puzzle.css"
+  ],
+  "languages": [
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "lang/fr.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "group": "strahd",
+  "platform": "foundry",
+  "icon": "fa-puzzle-piece",
+  "order": 40,
+  "text": {
+    "fr": {
+      "title": "Énigmes interactives",
+      "summary": "Des énigmes que les joueurs manipulent eux-mêmes, en direct chez tout le monde. Tous systèmes.",
+      "features": [
+        "La porte de la tour de Khazan : huit runes à presser dans le bon ordre",
+        "Chaque clic d'un joueur est vu par toute la table, sons et effets compris",
+        "Panneau du MJ : solution, tentatives, gargouilles, ouverture forcée",
+        "La chevalière de platine à montrer aux joueurs en un clic"
+      ]
+    },
+    "en": {
+      "title": "Interactive Puzzles",
+      "summary": "Puzzles the players handle themselves, live for the whole table. Any system.",
+      "features": [
+        "Khazan's tower door: eight runes to press in the right order",
+        "Every player click is seen by the whole table, with sounds and effects",
+        "GM panel: solution, attempts, gargoyles, forcing the door",
+        "The platinum signet ring shown to the players in one click"
+      ]
+    }
+  }
+}
